@@ -36,6 +36,7 @@ function AppFrame() {
 
   useEffect(() => {
     setMobileNavOpen(false);
+    window.scrollTo(0, 0);
   }, [location.pathname]);
 
   useEffect(() => {

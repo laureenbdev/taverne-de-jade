@@ -506,7 +506,7 @@ const PlannerModal: React.FC<PlannerModalProps> = ({
 					</span>
 					<button
 						type="button"
-						className={`planner-piece-need-mark${needed ? ' is-on' : ''} tooltip-anchor`}
+						className={`planner-piece-need-mark${needed ? ' is-on' : ''}`}
 						aria-pressed={needed}
 						aria-label={needed
 							? t('planner.pieceUnmarkNeed', { slot: t(`planner.slots.${id}`) })
@@ -514,11 +514,6 @@ const PlannerModal: React.FC<PlannerModalProps> = ({
 						onClick={() => patchBuild({ [needKey]: !needed })}
 					>
 						<WarningCircle size={16} weight={needed ? 'fill' : 'regular'} aria-hidden="true" />
-						<span className="tooltip top" role="tooltip">
-							{needed
-								? t('planner.pieceUnmarkNeed', { slot: t(`planner.slots.${id}`) })
-								: t('planner.pieceMarkNeed', { slot: t(`planner.slots.${id}`) })}
-						</span>
 					</button>
 				</div>
 				{stats && (
@@ -823,7 +818,7 @@ const PlannerModal: React.FC<PlannerModalProps> = ({
 											type="text"
 											inputMode="decimal"
 											aria-label={t('planner.targetValue')}
-											placeholder={t('planner.targetValuePlaceholder')}
+											placeholder={t('planner.targetValue')}
 											value={sub.target}
 											onChange={(event) => patchBuild({
 												subs: build.subs.map((entry, entryIndex) => (entryIndex === index ? { ...entry, target: event.target.value } : entry)),
